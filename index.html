@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>¿Me perdonas y me amas?</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#ff477e;
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+        radial-gradient(1000px 600px at 10% 10%, rgba(255,71,126,0.06), transparent 10%),
+        linear-gradient(180deg, #071020 0%, #071827 100%);
+      color:#e6eef6;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:520px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:16px;
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      border: 1px solid rgba(255,255,255,0.03);
+      text-align:center;
+    }
+
+    h1{
+      margin:0 0 6px 0;
+      font-size:22px;
+      letter-spacing:0.2px;
+    }
+    p.sub{
+      color:var(--muted);
+      margin:0 0 20px 0;
+      font-size:14px;
+    }
+
+    .btns{
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      margin-top:10px;
+      flex-wrap:wrap;
+    }
+
+    button{
+      cursor:pointer;
+      border:0;
+      padding:12px 18px;
+      border-radius:10px;
+      font-size:15px;
+      font-weight:600;
+      transition: transform .14s ease, box-shadow .14s ease, opacity .12s ease;
+      user-select:none;
+    }
+
+    button:active{ transform: translateY(1px) scale(.998) }
+
+    .yes{
+      background: linear-gradient(90deg, #ff6b93, #ff2d6f);
+      color:white;
+      box-shadow: 0 8px 20px rgba(255,45,111,0.18);
+    }
+
+    .no{
+      background: transparent;
+      color: #d6e4f2;
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: none;
+      backdrop-filter: blur(6px);
+    }
+
+    /* corazón */
+    .result{
+      margin-top:22px;
+      min-height:92px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+
+    .heart{
+      font-size:72px;
+      transform-origin:center;
+      animation: heart-pop .9s ease forwards;
+      filter: drop-shadow(0 8px 30px rgba(255,45,111,0.25));
+    }
+
+    @keyframes heart-pop{
+      0%{ transform: scale(.1) rotate(-10deg); opacity:0}
+      60%{ transform: scale(1.12) rotate(4deg); opacity:1}
+      100%{ transform: scale(1) rotate(0deg); opacity:1}
+    }
+
+    /* mensaje para "no" */
+    .message{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:14px 18px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.03);
+      color:#ffdede;
+      font-weight:600;
+      letter-spacing:0.1px;
+      font-size:16px;
+      transform-origin:center;
+      animation: fadeInUp .36s ease both;
+      max-width:100%;
+    }
+    @keyframes fadeInUp{
+      from{ opacity:0; transform: translateY(8px) }
+      to{ opacity:1; transform: translateY(0) }
+    }
+
+    /* pequeño detalle de "firma" */
+    .credit{
+      margin-top:18px;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    /* responsive */
+    @media (max-width:420px){
+      .heart{ font-size:56px }
+      button{ padding:10px 14px; font-size:14px }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="titulo">
+    <h1 id="titulo">¿Me perdonas y me amas?</h1>
+    <p class="sub">Elige una de las opciones </p>
+
+    <div class="btns" role="group" aria-label="Opciones">
+      <button class="yes" id="btnYes" aria-pressed="false">si</button>
+      <button class="no" id="btnNo" aria-pressed="false">no</button>
+    </div>
+
+    <div class="result" id="result" aria-live="polite"></div>
+
+    <div class="credit"></div>
+  </main>
+
+  <script>
+    const btnYes = document.getElementById('btnYes');
+    const btnNo = document.getElementById('btnNo');
+    const result = document.getElementById('result');
+
+    function clearResult(){
+      result.innerHTML = '';
+    }
+
+    btnYes.addEventListener('click', () => {
+      // small safeguard to prevent spamming animation
+      clearResult();
+      btnYes.setAttribute('aria-pressed','true');
+      btnNo.setAttribute('aria-pressed','false');
+
+      // create heart element
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = '❤️';
+      result.appendChild(h);
+
+      // optionally add a tiny subtitle
+      const sub = document.createElement('div');
+      sub.style.position = 'absolute';
+      sub.style.bottom = '8px';
+      sub.style.fontSize = '13px';
+      sub.style.color = '#ffd6e6';
+      sub.textContent = 'Te amo, Valeria (Si pusiste que si que espero que si, pon No namas para que veas que pasa)';
+      result.appendChild(sub);
+    });
+
+    btnNo.addEventListener('click', () => {
+      clearResult();
+      btnNo.setAttribute('aria-pressed','true');
+      btnYes.setAttribute('aria-pressed','false');
+
+      const msg = document.createElement('div');
+      msg.className = 'message';
+      // texto exacto pedido
+      msg.textContent = 'eso no se puede tú ya estás amarrada a mi Valeria';
+      result.appendChild(msg);
+    });
+
+    // accesibilidad: permitir elegir con teclado (Enter/Space) en container
+    document.addEventListener('keyup', (e) => {
+      if (e.key === 'y' || e.key === 'Y') { btnYes.click(); }
+      if (e.key === 'n' || e.key === 'N') { btnNo.click(); }
+    });
+  </script>
+</body>
+</html>
